@@ -14,13 +14,13 @@ import sys
 
 sys.path.insert(0, os.path.dirname(__file__))
 
-from utils.data_processor import (
+from data_processor import (
     load_and_clean, get_monthly_summary, get_category_breakdown,
     get_spending_trends, compute_risk_features, generate_recommendations,
     CATEGORY_COLORS, CATEGORY_ICONS,
 )
-from utils.risk_model import train_model, load_model, predict_risk, get_feature_importance
-from utils.ai_advisor import build_financial_context, get_ai_response
+from risk_model import train_model, load_model, predict_risk, get_feature_importance
+from ai_advisor import build_financial_context, get_ai_response
 
 # ─────────────────────────────────────────────────────────────
 # PAGE CONFIG
@@ -294,7 +294,7 @@ with st.sidebar:
     st.markdown("**📂 Upload Transaction Data**")
     uploaded_file = st.file_uploader("CSV file", type=["csv"], label_visibility="collapsed")
 
-    default_file = os.path.join(os.path.dirname(__file__), "data", "transactions.csv")
+    default_file = os.path.join(os.path.dirname(__file__), "..", "data", "transactions.csv")
     use_demo = st.checkbox("Use demo dataset", value=(uploaded_file is None))
 
     if st.button("🔄 Load & Analyze", use_container_width=True):
@@ -328,7 +328,7 @@ with st.sidebar:
                               help="Get free key at console.groq.com")
     if groq_key:
         os.environ["GROQ_API_KEY"] = groq_key
-        import utils.ai_advisor as ai_mod
+        import ai_advisor as ai_mod
         ai_mod.GROQ_API_KEY = groq_key
 
     st.markdown("---")
