@@ -12,7 +12,7 @@ from plotly.subplots import make_subplots
 import os
 import sys
 
-sys.path.insert(0, os.path.dirname(__file__))
+sys.path.insert(0, os.path.abspath(os.path.dirname(__file__)))
 
 from utils.data_processor import (
     load_and_clean, get_monthly_summary, get_category_breakdown,
